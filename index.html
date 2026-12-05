@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAWAIL ULTIME 🎀</title>
+<style>
+:root {
+ --pink:#ffb6d2;--light:#fff0f6;--purple:#e9d8ff;
+ --dark:#754b69;--white:#fff;--green:#d9f5e5;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(140deg,#fff0f6,#f5edff,#fff7ed);
+ color:var(--dark);font-family:"Trebuchet MS",Arial,sans-serif;
+ min-height:100vh;
+}
+header{text-align:center;padding:25px 12px 15px}
+header h1{font-size:38px;margin:5px;color:#ed80b2}
+header p{margin:5px}
+.decoration{font-size:24px;letter-spacing:7px}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+ padding:12px;position:sticky;top:0;background:#fff0f6ee;
+ z-index:5;backdrop-filter:blur(8px);
+}
+nav button,.btn{
+ border:0;border-radius:22px;padding:11px 15px;
+ background:white;color:#a35c88;font-weight:bold;
+ cursor:pointer;box-shadow:0 3px 9px #e8bfd2;
+ transition:.2s;
+}
+nav button:hover,.btn:hover{background:#ffcee2;transform:translateY(-2px)}
+nav button.active{background:#f5a9ca;color:white}
+main{max-width:950px;margin:20px auto;padding:12px}
+.panel{
+ display:none;background:#ffffffd9;border:2px solid #f8cce0;
+ border-radius:25px;padding:24px;margin-bottom:20px;
+ box-shadow:0 8px 25px #e8bfd244;
+}
+.panel.active{display:block;animation:appear .3s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:#e77eae;margin-top:0}
+h3{color:#ba7ac0}
+input,textarea,select{
+ width:100%;padding:12px;border:2px solid #f3c6dc;
+ border-radius:14px;background:#fffafd;color:#754b69;
+ margin:7px 0 12px;font:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+.btn{background:#f7b7d2;margin:5px 3px;color:#754b69}
+.card{
+ background:#fff6fa;border:1px solid #f4d2e3;
+ border-radius:18px;padding:15px;margin:12px 0;
+ overflow-wrap:anywhere;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.big{font-size:55px;text-align:center;padding:12px}
+small{color:#aa83a0}
+footer{text-align:center;padding:25px;color:#ba83a7}
+.tag{background:#f6e5ff;padding:5px 10px;border-radius:15px}
+.empty{text-align:center;padding:20px;color:#b38aa9}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#895b80;color:white;padding:12px 20px;border-radius:20px;
+ display:none;z-index:10}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="decoration">🌸 🐰 🎀 🐱 🌸</div>
+ <h1>♡ KAWAIL ♡</h1>
+ <p>Mon petit univers magique et familial</p>
+ <div>✨ Fait avec amour ✨</div>
+</header>
+
+<nav id="navigation">
+ <button class="active" data-tab="accueil">🏠 Accueil</button>
+ <button data-tab="journal">📔 Journal</button>
+ <button data-tab="famille">🏡 Famille</button>
+ <button data-tab="copines">👯 Copines</button>
+ <button data-tab="messages">💌 Messages</button>
+ <button data-tab="membres">👥 Membres</button>
+ <button data-tab="images">🖼️ Images</button>
+ <button data-tab="favoris">⭐ Favoris</button>
+ <button data-tab="calendrier">📅 Calendrier</button>
+ <button data-tab="parametres">⚙️ Réglages</button>
+</nav>
+
+<main>
+
+<section class="panel active" id="accueil">
+ <div class="big">🎀 🐱 🌷</div>
+ <h2>Bienvenue dans KAWAIL !</h2>
+ <p>Ton petit monde rempli de souvenirs, de douceur et de magie.</p>
+ <div class="grid">
+  <div class="card"><h3>📔 Journal</h3><p>Raconte ta journée.</p><button class="btn" onclick="showTab('journal')">Ouvrir</button></div>
+  <div class="card"><h3>🏡 Famille</h3><p>Retrouve les souvenirs familiaux.</p><button class="btn" onclick="showTab('famille')">Ouvrir</button></div>
+  <div class="card"><h3>⭐ Favoris</h3><p>Tes petits coups de cœur.</p><button class="btn" onclick="showTab('favoris')">Ouvrir</button></div>
+  <div class="card"><h3>👥 Membres</h3><p>Découvre les invitations.</p><button class="btn" onclick="showTab('membres')">Ouvrir</button></div>
+ </div>
+ <div class="card">
+  <h3>💗 Ma petite phrase du jour</h3>
+  <p id="quote">Tu es une petite étoile qui brille ! ✨</p>
+  <button class="btn" onclick="newQuote()">Nouvelle phrase ✨</button>
+ </div>
+</section>
+
+<section class="panel" id="journal">
+ <h2>📔 Mon journal intime</h2>
+ <p>Un endroit pour écrire tes pensées et tes souvenirs.</p>
+ <input id="journalTitle" placeholder="Titre de mon souvenir...">
+ <textarea id="journalText" placeholder="Raconte ta journée..."></textarea>
+ <button class="btn" onclick="addEntry()">💗 Enregistrer mon souvenir</button>
+ <div id="journalList"></div>
+</section>
+
+<section class="panel" id="famille">
+ <h2>🏡 Notre petit album familial</h2>
+ <p>Ajoute des souvenirs à partager avec ta famille.</p>
+ <input id="familyTitle" placeholder="Titre de l'album ou du souvenir">
+ <textarea id="familyText" placeholder="Notre souvenir..."></textarea>
+ <button class="btn" onclick="addFamily()">🌸 Ajouter</button>
+ <div id="familyList"></div>
+</section>
+
+<section class="panel" id="copines">
+ <h2>👯 Mon espace copines</h2>
+ <p>Un petit coin pour noter les bons moments entre amies.</p>
+ <input id="friendTitle" placeholder="Nom du souvenir">
+ <textarea id="friendText" placeholder="Notre moment rigolo..."></textarea>
+ <button class="btn" onclick="addFriend()">💕 Enregistrer</button>
+ <div id="friendList"></div>
+</section>
+
+<section class="panel" id="messages">
+ <h2>💌 Espace messages des parents</h2>
+ <p>Un petit carnet local pour préparer des messages.</p>
+ <input id="msgTitle" placeholder="Destinataire ou sujet">
+ <textarea id="msgText" placeholder="Écris ton message..."></textarea>
+ <button class="btn" onclick="addMessage()">💌 Enregistrer le message</button>
+ <div id="messageList"></div>
+ <div class="card">
+  <small>Cette version est un carnet local : les messages ne sont pas transmis aux autres personnes. Une messagerie privée connectée sera ajoutée avec un service sécurisé.</small>
+ </div>
+</section>
+
+<section class="panel" id="membres">
+ <h2>👥 Membres et invitations</h2>
+ <p>Prépare une invitation pour une personne de confiance.</p>
+ <input id="memberName" placeholder="Prénom du membre">
+ <input id="memberEmail" type="email" placeholder="Adresse e-mail">
+ <button class="btn" onclick="inviteMember()">💌 Préparer l'invitation</button>
+ <div id="memberList"></div>
+ <div class="card">
+  <h3>🌷 Comment fonctionnera l'acceptation ?</h3>
+  <p>Pour que la personne reçoive une véritable invitation et puisse l'accepter depuis son propre appareil, nous devrons connecter KAWAIL à un système de comptes et d'invitations sécurisé.</p>
+  <small>Pour le moment, cette page prépare un e-mail. Elle ne confirme pas l'inscription ni l'acceptation.</small>
+ </div>
+</section>
+
+<section class="panel" id="images">
+ <h2>🖼️ Ma galerie kawaii</h2>
+ <p>Ajoute des images depuis ton appareil.</p>
+ <input id="imageFile" type="file" accept="image/*">
+ <input id="imageTitle" placeholder="Nom de mon image">
+ <button class="btn" onclick="addImage()">🌸 Ajouter à ma galerie</button>
+ <div class="grid" id="imageList"></div>
+</section>
+
+<section class="panel" id="favoris">
+ <h2>⭐ Mes favoris</h2>
+ <p>Garde ici tes petites choses préférées.</p>
+ <input id="favText" placeholder="Mon favori...">
+ <button class="btn" onclick="addFavorite()">⭐ Ajouter</button>
+ <div id="favoriteList"></div>
+</section>
+
+<section class="panel" id="calendrier">
+ <h2>📅 Mon calendrier</h2>
+ <p>Note les dates importantes.</p>
+ <input id="eventDate" type="date">
+ <input id="eventName" placeholder="Nom de l'événement">
+ <button class="btn" onclick="addEvent()">🌷 Ajouter au calendrier</button>
+ <div id="eventList"></div>
+</section>
+
+<section class="panel" id="parametres">
+ <h2>⚙️ Personnalisation</h2>
+ <p>Choisis ton ambiance préférée.</p>
+ <button class="btn" onclick="setTheme('pink')">🎀 Rose pastel</button>
+ <button class="btn" onclick="setTheme('purple')">💜 Lavande</button>
+ <button class="btn" onclick="setTheme('cream')">🌼 Crème</button>
+ <div class="card">
+  <h3>💗 Mon KAWAIL</h3>
+  <p>Version : KAWAIL ULTIME</p>
+  <p>Univers : kawaii japonais</p>
+  <button class="btn" onclick="clearData()">Réinitialiser les données locales</button>
+  <small>Attention : cette action efface les souvenirs enregistrés sur cet appareil.</small>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ 🌸 KAWAIL ULTIME 🌸<br>
+ <small>Un petit monde plein de douceur ♡</small>
+</footer>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const read = key => {
+ try{return JSON.parse(localStorage.getItem('kawail_'+key)) || []}
+ catch{return []}
+};
+const save = (key,data) => localStorage.setItem('kawail_'+key,JSON.stringify(data));
+function notify(text){
+ const t=$('toast');t.textContent=text;t.style.display='block';
+ setTimeout(()=>t.style.display='none',2300);
+}
+function showTab(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ $(id).classList.add('active');
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addCard(key,title,text,target){
+ if(!title.trim()&&!text.trim()){notify('Écris quelque chose d’abord 💗');return}
+ let items=read(key);
+ items.unshift({id:Date.now(),title:title.trim(),text:text.trim(),date:new Date().toLocaleDateString('fr-FR')});
+ save(key,items);renderCards(key,target);notify('Enregistré avec amour ! 🎀');
+}
+function renderCards(key,target){
+ const items=read(key);
+ $(target).innerHTML=items.length?items.map(x=>`
+ <div class="card">
+ <h3>🌸 ${escapeHTML(x.title||'Mon souvenir')}</h3>
+ <p>${escapeHTML(x.text||'')}</p><small>${escapeHTML(x.date||'')}</small><br>
+ <button class="btn" onclick="removeItem('${key}',${x.id},'${target}')">Supprimer</button>
+ </div>`).join(''):'<p class="empty">🌷 Rien ici pour le moment 🌷</p>';
+}
+function removeItem(key,id,target){
+ save(key,read(key).filter(x=>x.id!==id));renderCards(key,target);notify('Supprimé.');
+}
+function addEntry(){addCard('journal',$('journalTitle').value,$('journalText').value,'journalList');$('journalTitle').value='';$('journalText').value=''}
+function addFamily(){addCard('family',$('familyTitle').value,$('familyText').value,'familyList');$('familyTitle').value='';$('familyText').value=''}
+function addFriend(){addCard('friends',$('friendTitle').value,$('friendText').value,'friendList');$('friendTitle').value='';$('friendText').value=''}
+function addMessage(){addCard('messages',$('msgTitle').value,$('msgText').value,'messageList');$('msgTitle').value='';$('msgText').value=''}
+
+function inviteMember(){
+ const name=$('memberName').value.trim(),email=$('memberEmail').value.trim();
+ if(!name||!email||!email.includes('@')){notify('Vérifie le prénom et l’adresse e-mail 💗');return}
+ const subject=encodeURIComponent('Invitation à découvrir KAWAIL 🎀');
+ const body=encodeURIComponent('Bonjour '+name+' !\n\nJe te propose de découvrir mon univers KAWAIL. Pour le moment, cette invitation est une présentation et ne crée pas encore de compte.\n\nÀ bientôt ! 🌸');
+ const items=read('members');
+ items.unshift({id:Date.now(),name,email,status:'Invitation préparée'});
+ save('members',items);renderMembers();
+ $('memberName').value='';$('memberEmail').value='';
+ window.location.href='mailto:'+encodeURIComponent(email)+'?subject='+subject+'&body='+body;
+ notify('Ton invitation est préparée !');
+}
+function renderMembers(){
+ $('memberList').innerHTML=read('members').map(x=>`
+ <div class="card">👤 <b>${escapeHTML(x.name)}</b><p>${escapeHTML(x.email)}</p><span class="tag">${x.status}</span></div>`).join('')||'<p class="empty">Aucun membre pour le moment.</p>';
+}
+function addFavorite(){
+ addCard('favorites','⭐ '+$('favText').value,'','favoriteList');$('favText').value='';
+}
+function addEvent(){
+ const date=$('eventDate').value,name=$('eventName').value.trim();
+ if(!date||!name){notify('Choisis une date et un nom 🌸');return}
+ let a=read('events');a.push({id:Date.now(),title:name,text:date,date:date});a.sort((x,y)=>x.date.localeCompare(y.date));save('events',a);renderEvents();$('eventName').value='';$('eventDate').value='';notify('Date ajoutée !');
+}
+function renderEvents(){
+ $('eventList').innerHTML=read('events').map(x=>`
+ <div class="card">📅 <b>${escapeHTML(x.title)}</b><p>${escapeHTML(x.date)}</p><button class="btn" onclick="removeItem('events',${x.id},'eventList')">Supprimer</button></div>`).join('')||'<p class="empty">Aucune date prévue 🌷</p>';
+}
+function addImage(){
+ const f=$('imageFile').files[0];
+ if(!f){notify('Choisis une image d’abord !');return}
+ if(f.size>1500000){notify('Image trop grande : choisis une image de moins de 1,5 Mo.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+ let a=read('images');a.unshift({id:Date.now(),title:$('imageTitle').value||'Mon image',src:reader.result});
+ save('images',a);renderImages();$('imageFile').value='';$('imageTitle').value='';notify('Image ajoutée ! 🌸');
+ };
+ reader.readAsDataURL(f);
+}
+function renderImages(){
+ $('imageList').innerHTML=read('images').map(x=>`
+ <div class="card"><img src="${x.src}" alt="Souvenir" style="width:100%;border-radius:14px"><p>${escapeHTML(x.title)}</p><button class="btn" onclick="removeItem('images',${x.id},'imageList');renderImages()">Supprimer</button></div>`).join('')||'<p class="empty">Ta galerie est vide 🌷</p>';
+}
+function newQuote(){
+ const q=['Tu es une étoile magique ! ✨','Un petit sourire change tout ! 🌸','Chaque jour est une nouvelle aventure ! 🐰','La douceur est une super-puissance ! 💗','Crois en tes petits rêves ! 🎀'];
+ $('quote').textContent=q[Math.floor(Math.random()*q.length)];
+}
+function setTheme(theme){
+ const colors={
+ pink:['#ffb6d2','#fff0f6','#e9d8ff'],
+ purple:['#d8c5ff','#f4edff','#e7d9ff'],
+ cream:['#f6dcb7','#fff8e9','#f8e9d0']
+ };
+ const c=colors[theme];
+ document.documentElement.style.setProperty('--pink',c[0]);
+ document.documentElement.style.setProperty('--light',c[1]);
+ document.body.style.background=`linear-gradient(140deg,${c[1]},${c[2]},#fff7ed)`;
+ localStorage.setItem('kawail_theme',theme);
+}
+function clearData(){
+ if(confirm('Effacer tous les souvenirs de KAWAIL sur cet appareil ?')){
+ Object.keys(localStorage).filter(k=>k.startsWith('kawail_')).forEach(k=>localStorage.removeItem(k));
+ location.reload();
+ }
+}
+function init(){
+ ['journal','family','friends','messages','favorites'].forEach((key,i)=>{
+ renderCards(key,['journalList','familyList','friendList','messageList','favoriteList'][i]);
+ });
+ renderMembers();renderEvents();renderImages();
+ const theme=localStorage.getItem('kawail_theme');if(theme)setTheme(theme);
+}
+init();
+</script>
+</body>
+</html>
